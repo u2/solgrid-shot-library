@@ -145,7 +145,7 @@
     <div class="brand">
       <span class="mk"></span><span class="nm">Solgrid</span>
       <span class="sep">/ 视频素材库</span>
-      <span class="rt">RHYTHM CLASS · V3.3</span>
+      <span class="rt">RHYTHM CLASS · V3.4</span>
     </div>
     <h1>rhythm 类成片<br><em>四种节奏手法</em>，四种重音</h1>
     <p class="lede">
@@ -246,7 +246,7 @@ document.getElementById('grid').innerHTML = CARDS.map(c=>`
   <article class="card" data-slug="${c.slug}">
     <div class="shot">
       <span class="no">${c.no}</span><span class="dur">${c.dur}</span>
-      <video src="视频/${c.slug}-16x9.mp4?v=20260828c" poster="图片/poster-${c.slug}.jpg?v=20260828c"
+      <video src="视频/${c.slug}-16x9.mp4?v=20260828d" poster="图片/poster-${c.slug}.jpg?v=20260828d"
              muted loop autoplay playsinline preload="metadata"></video>
       <span class="zoom" aria-hidden="true">⤢</span>
     </div>
@@ -275,12 +275,12 @@ function openLb(slug){
   document.getElementById('lbTitle').textContent = c.name;
   document.getElementById('lbEn').textContent = c.en;
   document.getElementById('lbDesc').textContent = c.desc;
-  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20260828c';
+  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20260828d';
   lbVideo.currentTime = 0;
-  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20260828c';
+  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20260828d';
   document.getElementById('lbDl').setAttribute('download', c.slug + '-16x9.mp4');
   document.getElementById('lbSpec').href = c.spec;
-  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20260828c';
+  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20260828d';
   lb.classList.add('on');
   document.body.style.overflow = 'hidden';
   lbVideo.play().catch(()=>{});
