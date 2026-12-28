@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solgrid · 视频素材库 · data 类成片</title>
+<style>
+  /* ── Solgrid 视觉体系 ──────────────────────────────
+     底 · 浅灰蓝 #F6F8FE   页面底色 / 大面积背景
+     主体 · 深黑  #0B0F14  文字 / 主界面 / 卡片底 / 重要容器
+     强调 · 黄绿  #C6FF3D  核心按钮 / 关键标签 / 状态高亮
+     中间调由三色自由推导（冷灰阶 + 强调色淡底）
+     ───────────────────────────────────────────────── */
+  :root{
+    --bg:#F6F8FE; --ink:#0B0F14; --acc:#C6FF3D;
+    --i90:rgba(11,15,20,.90); --i60:rgba(11,15,20,.60); --i42:rgba(11,15,20,.42);
+    --i28:rgba(11,15,20,.28); --i16:rgba(11,15,20,.16); --i10:rgba(11,15,20,.10);
+    --i06:rgba(11,15,20,.06); --i04:rgba(11,15,20,.04);
+    --acc24:rgba(198,255,61,.24); --acc14:rgba(198,255,61,.14);
+    --card:#FFFFFF; --line:rgba(11,15,20,.08);
+    --sans:"Noto Sans","PingFang SC","Microsoft YaHei","DejaVu Sans",sans-serif;
+    --mono:"Noto Mono","DejaVu Sans Mono","PingFang SC",monospace;
+    --sh1:0 1px 2px rgba(11,15,20,.04);
+    --sh2:0 2px 6px rgba(11,15,20,.05), 0 14px 34px rgba(11,15,20,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--bg);
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+    background-image:
+      radial-gradient(1200px 620px at 82% -8%, rgba(198,255,61,.16), transparent 62%),
+      radial-gradient(1000px 520px at 4% 108%, rgba(91,140,255,.10), transparent 60%),
+      linear-gradient(180deg,#FAFBFF 0%, var(--bg) 38%, #EDF1FB 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+  header{padding:84px 0 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mk{width:34px;height:34px;background:var(--ink);border-radius:10px;position:relative;flex:none}
+  .brand .mk::after{content:"";position:absolute;inset:9px;border-radius:4px;background:var(--acc)}
+  .brand .nm{font-weight:700;font-size:17px;letter-spacing:.01em}
+  .brand .sep{color:var(--i28);font-size:13px;font-family:var(--mono);letter-spacing:.14em;margin-left:4px}
+  .brand .rt{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--i42)}
+  h1{font-size:60px;line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:38px 0 0;position:relative}
+  h1 em{font-style:normal;position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:6px;height:14px;
+    background:var(--acc);opacity:.42;border-radius:3px;z-index:-1}
+  .lede{margin-top:22px;max-width:760px;font-size:17px;color:var(--i60)}
+  .lede b{color:var(--i90);font-weight:600}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .stat{border:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(6px);
+    padding:9px 17px;border-radius:999px;font-family:var(--mono);font-size:12.5px;
+    letter-spacing:.08em;color:var(--i42);box-shadow:var(--sh1)}
+  .stat b{color:var(--ink);font-weight:600}
+  .stat.hi{border-color:rgba(198,255,61,.6);background:var(--acc14);color:#3A4A06}
+
+  .grid{display:grid;gap:30px;margin:56px 0 0;grid-template-columns:repeat(auto-fill,minmax(540px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--sh2);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 4px 10px rgba(11,15,20,.06),0 26px 60px rgba(11,15,20,.10)}
+  .shot{position:relative;background:#0B0F14;aspect-ratio:16/9;overflow:hidden}
+  .shot video{width:100%;height:100%;object-fit:cover;display:block}
+  .shot .no{position:absolute;left:18px;top:16px;z-index:2;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.18em;color:var(--acc);background:rgba(11,15,20,.82);padding:5px 11px;border-radius:999px;
+    backdrop-filter:blur(4px)}
+  .shot .dur{position:absolute;right:18px;top:16px;z-index:2;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.12em;color:rgba(246,248,254,.72);background:rgba(11,15,20,.66);padding:5px 10px;border-radius:999px}
+  .body{padding:26px 30px 30px}
+  .body h2{font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .body .en{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--i28);margin-top:8px}
+  .body p{margin-top:14px;color:var(--i60);font-size:14.5px;line-height:1.85}
+  .meta{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.1em;color:var(--i42)}
+  .tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;
+    background:var(--i04);border:1px solid var(--i10);color:var(--i42)}
+  .tag.acc{background:var(--acc14);border-color:rgba(198,255,61,.45);color:#3A4A06}
+  .meta a{color:var(--i60);text-decoration:none;border-bottom:1px solid var(--i16);transition:color .2s}
+  .meta a:hover{color:var(--ink)}
+
+  section.palette{margin:88px 0 0;padding:44px 0 0;border-top:1px solid var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-h h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .sec-h span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--i28)}
+  .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sw .s{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh1)}
+  .sw .c{height:150px}
+  .sw .l{padding:16px 20px 20px}
+  .sw .l .t{font-weight:700;font-size:15px}
+  .sw .l .h{font-family:var(--mono);font-size:13px;color:var(--i60);margin-top:6px;letter-spacing:.06em}
+  .sw .l .u{font-size:12.5px;color:var(--i42);margin-top:8px}
+
+  /* ── 灯箱：点击放大单看 ── */
+  .lb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:40px}
+  .lb.on{display:flex}
+  .lb .bd{position:absolute;inset:0;background:rgba(11,15,20,.72);backdrop-filter:blur(14px);
+    animation:lbIn .26s cubic-bezier(.22,1,.36,1)}
+  @keyframes lbIn{from{opacity:0}to{opacity:1}}
+  .lb .panel{position:relative;width:min(1180px,94vw);background:var(--card);border-radius:20px;
+    overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.44);border:1px solid rgba(246,248,254,.10);
+    animation:lbUp .32s cubic-bezier(.22,1,.36,1)}
+  @keyframes lbUp{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+  .lb .stage{position:relative;background:#0B0F14;aspect-ratio:16/9}
+  .lb .stage video{width:100%;height:100%;object-fit:contain;display:block}
+  .lb .stage .no{position:absolute;left:20px;top:18px;z-index:2;font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.18em;color:var(--acc);background:rgba(11,15,20,.82);padding:5px 11px;border-radius:999px}
+  .lb .info{padding:26px 32px 30px;display:flex;gap:28px;align-items:flex-start}
+  .lb .info .l{flex:1;min-width:0}
+  .lb .info h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .lb .info .en{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--i28);margin-top:7px}
+  .lb .info p{margin-top:12px;color:var(--i60);font-size:14px;line-height:1.8}
+  .lb .side{display:flex;flex-direction:column;gap:10px;align-items:flex-end;flex:none}
+  .lb .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 20px;
+    font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);
+    background:#fff;color:var(--ink);transition:transform .18s,box-shadow .18s,background .18s}
+  .lb .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(11,15,20,.12)}
+  .lb .btn.acc{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+  .lb .btn.ghost{background:transparent;color:var(--i60)}
+  .lb .close{position:absolute;right:16px;top:16px;z-index:3;width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(246,248,254,.18);background:rgba(11,15,20,.62);color:#fff;cursor:pointer;
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:background .2s,transform .2s}
+  .lb .close:hover{background:rgba(11,15,20,.9);transform:rotate(90deg)}
+  .card .zoom{position:absolute;right:16px;bottom:16px;z-index:3;width:38px;height:38px;border-radius:50%;
+    background:rgba(11,15,20,.6);color:rgba(246,248,254,.9);display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:translateY(4px);transition:opacity .24s,transform .24s;pointer-events:none}
+  .card:hover .zoom{opacity:1;transform:none}
+  .card .shot{cursor:zoom-in}
+  .card{cursor:pointer}
+
+  footer{margin:96px 0 0;padding:36px 0 64px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--i28);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+  footer .r{margin-left:auto;font-family:var(--mono);letter-spacing:.14em}
+  @media (max-width:720px){
+    .wrap{padding:0 20px} h1{font-size:38px} .sw{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr;gap:22px} .body{padding:22px 22px 26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <span class="mk"></span><span class="nm">Solgrid</span>
+      <span class="sep">/ 视频素材库</span>
+      <span class="rt">RHYTHM CLASS · V3.1</span>
+    </div>
+    <h1>rhythm 类成片<br><em>四种节奏手法</em>，四种重音</h1>
+    <p class="lede">
+      全部 16:9 单画幅、<b>零音轨</b>、逐帧确定性渲染。这一批讲的是<b>节奏</b>——
+      硬切、断点、密度与拍子：不是把内容讲清楚，而是在段落中间制造推进感。
+      手法基准取自 video-shotcraft 的 <b>rhythm</b> 族，载体、配色与文案为本库原创。
+    </p>
+    <div class="stats" id="stats"></div>
+    
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="palette">
+    <div class="sec-h"><h3>视觉体系</h3><span>SOLGRID COLOR SYSTEM</span></div>
+    <div class="sw">
+      <div class="s"><div class="c" style="background:#F6F8FE"></div>
+        <div class="l"><div class="t">底 · 浅灰蓝</div><div class="h">#F6F8FE</div>
+          <div class="u">页面底色 / 大面积背景</div></div></div>
+      <div class="s"><div class="c" style="background:#0B0F14"></div>
+        <div class="l"><div class="t">主体 · 深黑</div><div class="h">#0B0F14</div>
+          <div class="u">文字 / 主界面 / 卡片底 / 重要容器</div></div></div>
+      <div class="s"><div class="c" style="background:#C6FF3D"></div>
+        <div class="l"><div class="t">强调 · 黄绿</div><div class="h">#C6FF3D</div>
+          <div class="u">核心按钮 / 关键标签 / 状态高亮</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Solgrid 视频素材库 · rhythm 类 4 张 · 2026-12-23</span>
+    <span>手法基准：<a href="https://vincentwei1021.github.io/video-shotcraft/" target="_blank" rel="noopener" style="color:inherit">video-shotcraft gallery</a> ·
+      <a href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener" style="color:inherit">GitHub（Apache-2.0）</a>
+      —— 只借手法，不借载体；实现、文案、配色为本库原创</span>
+    <span class="r">SOLGRID · B3-01 … B3-09</span>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="成片预览">
+  <div class="bd" data-close></div>
+  <div class="panel">
+    <button class="close" id="lbClose" aria-label="关闭">×</button>
+    <div class="stage"><span class="no" id="lbNo"></span><video id="lbVideo" controls playsinline></video></div>
+    <div class="info">
+      <div class="l">
+        <h3 id="lbTitle"></h3>
+        <div class="en" id="lbEn"></div>
+        <p id="lbDesc"></p>
+      </div>
+      <div class="side">
+        <a class="btn acc" id="lbDl" download>下载 MP4</a>
+        <a class="btn ghost" id="lbSpec">镜头卡说明 →</a>
+        <a class="btn ghost" id="lbStill">静帧图 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+ { slug:"jump-cut-punch-in", no:"B3-01", name:"跳切逼近", en:"Jump-Cut Punch-In",
+   cat:"rhythm", tech:"rhythm-interrupt-moves · JumpCutPunchIn",
+   desc:"同一画面三次无补间硬跳放大，逐级逼近钉死的目标——看这里、再近点、就是它。每次跳切落一记两帧加深脉冲当拍子（零音轨下的 tick）。",
+   dur:"4.5s", spec:"卡片/solgrid-b3-01-jump-cut-punch-in.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#rhythm-interrupt-moves", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx" },
+ { slug:"quad-split-stagger", no:"B3-02", name:"四宫错拍", en:"Quad-Split Stagger",
+   cat:"rhythm", tech:"quad-split-parallel-scenes · QuadSplitParallelScenes",
+   desc:"画面硬切 2×2 四宫格，四个象限并行跑各自的微场景，关键节拍错开 3–5 帧——永远有东西在动，但从不齐动。错拍表就是配方。",
+   dur:"4.2s", spec:"卡片/solgrid-b3-02-quad-split-stagger.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#quad-split-parallel-scenes", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx" },
+ { slug:"freeze-annotate", no:"B3-03", name:"定格圈注", en:"Freeze & Annotate",
+   cat:"rhythm", tech:"speed-ramp-freeze · FreezeAnnotateReal",
+   desc:"一条镜头卡流匀速滑过，干脆停下来——白闪、取景框、时间码切到 PAUSED，马克笔圈住目标、批注点题，再解冻继续。",
+   dur:"5.2s", spec:"卡片/solgrid-b3-03-freeze-annotate.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#speed-ramp-freeze", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx" },
+ { slug:"beat-step-list-theme-cycle", no:"B3-05", name:"节拍换肤", en:"Beat-Step Theme Cycle",
+   cat:"rhythm", tech:"beat-step-list-theme-cycle · BeatStepListThemeCycle",
+   desc:"词列表逐拍上移一行，视口中央的胶囊接住下一个词，整场底色同拍跟换——行、色、场三通道锁死同一个拍点。",
+   dur:"5.7s", spec:"卡片/solgrid-b3-05-beat-step-list-theme-cycle.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#beat-step-list-theme-cycle", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx" },
+ { slug:"beat-cut-moves", no:"B3-06", name:"连闪定格", en:"Beat-Cut Moves",
+   cat:"rhythm", tech:"beat-cut-moves · PaparazziFlash",
+   desc:"三次白闪各硬切一次：空影棚里印着 Solgrid 官网「发现」页的一张印刷卡→印卡充满画幅→带 REC 时码的那支镜头卡，切点间隔渐紧读作快门连拍。",
+   dur:"4.7s", spec:"卡片/solgrid-b3-06-beat-cut-moves.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#beat-cut-moves", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/beat-cut-moves/PaparazziFlash.tsx" },
+ { slug:"comic-panel-split", no:"B3-07", name:"斜格分镜", en:"Comic Panel Split",
+   cat:"rhythm", tech:"panel-grid-moves · ComicPanelSplit",
+   desc:"画面被两道 12° 斜缝咔咔劈开，同一主体三种机位逐格踩拍弹入并定格，末格斜边扫过吃掉全屏落成海报。",
+   dur:"5.2s", spec:"卡片/solgrid-b3-07-comic-panel-split.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#panel-grid-moves", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx" },
+ { slug:"paper-title-card", no:"B3-08", name:"纸印字卡", en:"Paper Title Card",
+   cat:"rhythm", tech:"paper-title-card（typography 交叉）",
+   desc:"一句话逐词压印上纸，压痕一点点加深——全片呼吸位，隔开两段高能镜头。",
+   dur:"4.2s", spec:"卡片/solgrid-b3-08-paper-title-card.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#paper-title-card", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/typography/paper-title-card/PaperTitleCard.tsx" },
+ { slug:"type-rhythm-sync", no:"B3-09", name:"字随拍动", en:"Type Rhythm Sync",
+   cat:"rhythm", tech:"type-rhythm-sync · FontWeightPump（typography 交叉）",
+   desc:"字重脉冲——标题笔画随拍点瞬间撑粗弹回，文字在蹦迪；底部步进音序器是画面上的节拍参照物。",
+   dur:"6.5s", spec:"卡片/solgrid-b3-09-type-rhythm-sync.md",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#type-rhythm-sync", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/typography/type-rhythm-sync/FontWeightPump.tsx" },
+];
+
+document.getElementById('stats').innerHTML = [
+  '成片 <b>8</b> 支', '镜头卡 <b>8</b> 张', '画幅 <b>16:9</b>（单画幅交付）',
+  '音轨 <b>0</b> 条（纯动画）', '色板 <b>浅灰蓝 / 深黑 / 黄绿</b>'
+].map((s,i)=>`<span class="stat${i===4?' hi':''}">${s}</span>`).join('');
+
+document.getElementById('grid').innerHTML = CARDS.map(c=>`
+  <article class="card" data-slug="${c.slug}">
+    <div class="shot">
+      <span class="no">${c.no}</span><span class="dur">${c.dur}</span>
+      <video src="视频/${c.slug}-16x9.mp4" poster="图片/poster-${c.slug}.jpg"
+             muted loop autoplay playsinline preload="metadata"></video>
+      <span class="zoom" aria-hidden="true">⤢</span>
+    </div>
+    <div class="body">
+      <h2>${c.name}</h2>
+      <div class="en">${c.en}</div>
+      <p>${c.desc}</p>
+      <div class="meta">
+        <span class="tag acc">${c.cat}</span>
+        <span class="tag">手法源 ${c.tech}</span>
+        <a href="${c.spec}" data-stop>镜头卡说明 →</a>
+        <a href="${c.src}" data-stop target="_blank" rel="noopener">原案例 ↗</a>
+      </div>
+    </div>
+  </article>`).join('');
+
+/* ── 灯箱：点击卡片放大单看 ── */
+const lb = document.getElementById('lb');
+const lbVideo = document.getElementById('lbVideo');
+let lastFocus = null;
+
+function openLb(slug){
+  const c = CARDS.find(x => x.slug === slug); if(!c) return;
+  lastFocus = document.activeElement;
+  document.getElementById('lbNo').textContent = c.no;
+  document.getElementById('lbTitle').textContent = c.name;
+  document.getElementById('lbEn').textContent = c.en;
+  document.getElementById('lbDesc').textContent = c.desc;
+  lbVideo.src = '视频/' + c.slug + '-16x9.mp4';
+  lbVideo.currentTime = 0;
+  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4';
+  document.getElementById('lbDl').setAttribute('download', c.slug + '-16x9.mp4');
+  document.getElementById('lbSpec').href = c.spec;
+  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg';
+  lb.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  lbVideo.play().catch(()=>{});
+  document.getElementById('lbClose').focus();
+}
+function closeLb(){
+  lb.classList.remove('on');
+  document.body.style.overflow = '';
+  lbVideo.pause(); lbVideo.removeAttribute('src'); lbVideo.load();
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById('grid').addEventListener('click', e => {
+  if (e.target.closest('[data-stop]')) return;              // 说明链接不触发灯箱
+  const card = e.target.closest('.card'); if(!card) return;
+  openLb(card.dataset.slug);
+});
+document.getElementById('lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if(e.target.dataset.close !== undefined) closeLb(); });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+});
+</script>
+</body>
+</html>
