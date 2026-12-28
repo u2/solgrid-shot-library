@@ -7,7 +7,10 @@ id: solgrid-b3-05
 来源: 手法沿用 video-shotcraft rhythm/beat-step-list-theme-cycle · BeatStepListThemeCycle（Apache-2.0）；载体为原创重写
 适用: 「同一产品多种气质」段落；全片节奏最密的一段；对拍展示
 时长: 5.7s / 171f @30fps · 16:9 · 无音轨
-主题表: 5 套，每套 {bg, pill, ink, out, lead, font} —— lead 是该主题底色上的引导语颜色（批次 120 起随主题换色）
+主题表: 5 套，每套 {bg, pill, ink, out, lead, font}
+  lead — 该主题底色上的引导语「Make it」颜色（批次 120 起随主题换色）
+  out  — 列表列（非选中词）颜色，批次 121 改为**明确色相**（钢蓝 / 靛青 / 深靛）而非灰蓝，
+         与 lead 拉开层次（lead 18.1:1 vs out 2.9–4.9:1）
 能量: 高（0.6s 一拍三通道齐跳，密度型高能）
 标签: 节拍 换肤 胶囊 三通道 节奏
 ---
