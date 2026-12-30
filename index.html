@@ -147,10 +147,11 @@
       <span class="sep">/ 视频素材库</span>
       <span class="rt">TRANSITIONS CLASS · V3.5</span>
     </div>
-    <h1>transitions 类成片<br><em>六种接缝手法</em>，一条无切口的线</h1>
+    <h1>transitions 类成片<br><em>十个接缝族</em>，一条无切口的线</h1>
     <p class="lede">
       全部 16:9 单画幅、<b>零音轨</b>、逐帧确定性渲染。这一批讲的是<b>接缝</b>——
-      旧景与新景之间那条线怎么走：体块推移、介质吃景、穿越、线条连续、几何擦除、匹配剪辑。
+      旧景与新景之间那条线怎么走：体块推移、介质吃景、穿越、线条连续、几何擦除、匹配剪辑，
+      以及对开门、遮挡藏切、瓦片重排、甩镜急刹四个特殊族。
       手法基准取自 video-shotcraft 的 <b>transition</b> 族，载体、配色与文案为本库原创。
     </p>
     <div class="stats" id="stats"></div>
@@ -235,10 +236,30 @@ const CARDS = [
    desc:"圆心匹配——光圈从页面上圆形元素的圆心被撑开，圈内新页的圆环图表接在同一个圆上",
    dur:"5.6s", spec:"卡片/solgrid-b4-06-circle-match-iris.txt",
    src:"https://vincentwei1021.github.io/video-shotcraft/#circle-match-iris", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"barn-door-split", no:"B5-01", name:"对开门裂幕", en:"Barn Door Split",
+   cat:"transitions", tech:"page-turn-transitions · barn-door-split",
+   desc:"对开门裂幕——旧页从正中被一道竖缝劈开，两半加速让位；新页压着光从缝里迎上来合拢，先裂后合错开四分之一拍",
+   dur:"5.2s", spec:"卡片/solgrid-b5-01-barn-door-split.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#page-turn-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"hide-cut-occluder", no:"B5-02", name:"前景遮挡切", en:"Hide Cut Occluder",
+   cat:"transitions", tech:"transition-hidden-cut · 前景遮挡隐形切",
+   desc:"前景遮挡切——一根贴着镜头掠过的失焦推子横扫画幅，硬切藏进它盖满全屏的那一帧，观众全程看不见剪刀",
+   dur:"5.0s", spec:"卡片/solgrid-b5-02-hide-cut-occluder.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#transition-hidden-cut", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"mosaic-reframe", no:"B5-03", name:"瓦片重排", en:"Mosaic Reframe",
+   cat:"transitions", tech:"mosaic-reframe",
+   desc:"瓦片重排——六张独立照片严丝合缝地搬家，档案网格 → 策展拼版 → 相纸瀑布，三种排版连续变形",
+   dur:"5.0s", spec:"卡片/solgrid-b5-03-mosaic-reframe.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#mosaic-reframe", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"whip-pan-handoff", no:"B5-04", name:"甩镜交棒", en:"Whip Pan Handoff",
+   cat:"transitions", tech:"shot-transitions · whip-pan 急刹款",
+   desc:"甩镜交棒——镜头高速横甩，画面拉成水平运动模糊，切点藏在模糊最盛的一帧，急刹停住即换景",
+   dur:"5.0s", spec:"卡片/solgrid-b5-04-whip-pan-handoff.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#shot-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
 ];
 
 document.getElementById('stats').innerHTML = [
-  '成片 <b>6</b> 支', '镜头卡 <b>6</b> 张', '画幅 <b>16:9</b>（单画幅交付）',
+  '成片 <b>10</b> 支', '镜头卡 <b>10</b> 张', '画幅 <b>16:9</b>（单画幅交付）',
   '音轨 <b>0</b> 条（纯动画）', '接缝自检 <b>全覆盖</b>'
 ].map((s,i)=>`<span class="stat${i===4?' hi':''}">${s}</span>`).join('');
 
@@ -246,7 +267,7 @@ document.getElementById('grid').innerHTML = CARDS.map(c=>`
   <article class="card" data-slug="${c.slug}">
     <div class="shot">
       <span class="no">${c.no}</span><span class="dur">${c.dur}</span>
-      <video src="视频/${c.slug}-16x9.mp4?v=20261230b" poster="图片/poster-${c.slug}.jpg?v=20261230b"
+      <video src="视频/${c.slug}-16x9.mp4?v=20261230c" poster="图片/poster-${c.slug}.jpg?v=20261230c"
              muted loop autoplay playsinline preload="metadata"></video>
       <span class="zoom" aria-hidden="true">⤢</span>
     </div>
@@ -275,12 +296,12 @@ function openLb(slug){
   document.getElementById('lbTitle').textContent = c.name;
   document.getElementById('lbEn').textContent = c.en;
   document.getElementById('lbDesc').textContent = c.desc;
-  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20261230b';
+  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20261230c';
   lbVideo.currentTime = 0;
-  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20261230b';
+  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20261230c';
   document.getElementById('lbDl').setAttribute('download', c.slug + '-16x9.mp4');
   document.getElementById('lbSpec').href = c.spec;
-  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20261230b';
+  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20261230c';
   lb.classList.add('on');
   document.body.style.overflow = 'hidden';
   lbVideo.play().catch(()=>{});
