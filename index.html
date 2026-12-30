@@ -248,7 +248,7 @@ const CARDS = [
    src:"https://vincentwei1021.github.io/video-shotcraft/#transition-hidden-cut", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
  { slug:"mosaic-reframe", no:"B5-03", name:"瓦片重排", en:"Mosaic Reframe",
    cat:"transitions", tech:"mosaic-reframe",
-   desc:"瓦片重排——六张独立照片严丝合缝地搬家，档案网格 → 主图策展版 → 相纸瀑布；分段控件先滑，瓦片随后跟随重排",
+   desc:"瓦片重排——六张独立照片在档案网格 → 主图策展版 → 相纸瀑布之间搬家，片与片之间留出排版间隙；分段控件先滑，瓦片随后跟随重排",
    dur:"5.0s", spec:"卡片/solgrid-b5-03-mosaic-reframe.txt",
    src:"https://vincentwei1021.github.io/video-shotcraft/#mosaic-reframe", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
  { slug:"whip-pan-handoff", no:"B5-04", name:"甩镜交棒", en:"Whip Pan Handoff",
@@ -267,7 +267,7 @@ document.getElementById('grid').innerHTML = CARDS.map(c=>`
   <article class="card" data-slug="${c.slug}">
     <div class="shot">
       <span class="no">${c.no}</span><span class="dur">${c.dur}</span>
-      <video src="视频/${c.slug}-16x9.mp4?v=20261230d" poster="图片/poster-${c.slug}.jpg?v=20261230d"
+      <video src="视频/${c.slug}-16x9.mp4?v=20261230e" poster="图片/poster-${c.slug}.jpg?v=20261230e"
              muted loop autoplay playsinline preload="metadata"></video>
       <span class="zoom" aria-hidden="true">⤢</span>
     </div>
@@ -296,12 +296,12 @@ function openLb(slug){
   document.getElementById('lbTitle').textContent = c.name;
   document.getElementById('lbEn').textContent = c.en;
   document.getElementById('lbDesc').textContent = c.desc;
-  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20261230d';
+  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20261230e';
   lbVideo.currentTime = 0;
-  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20261230d';
+  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20261230e';
   document.getElementById('lbDl').setAttribute('download', c.slug + '-16x9.mp4');
   document.getElementById('lbSpec').href = c.spec;
-  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20261230d';
+  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20261230e';
   lb.classList.add('on');
   document.body.style.overflow = 'hidden';
   lbVideo.play().catch(()=>{});
