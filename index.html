@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solgrid · 视频素材库 · data 类成片</title>
+<title>Solgrid · 视频素材库 · transitions 类成片</title>
 <style>
   /* ── Solgrid 视觉体系 ──────────────────────────────
      底 · 浅灰蓝 #F6F8FE   页面底色 / 大面积背景
@@ -145,13 +145,14 @@
     <div class="brand">
       <span class="mk"></span><span class="nm">Solgrid</span>
       <span class="sep">/ 视频素材库</span>
-      <span class="rt">RHYTHM CLASS · V3.4</span>
+      <span class="rt">TRANSITIONS CLASS · V3.5</span>
     </div>
-    <h1>rhythm 类成片<br><em>四种节奏手法</em>，四种重音</h1>
+    <h1>transitions 类成片<br><em>十个接缝族</em>，一条无切口的线</h1>
     <p class="lede">
-      全部 16:9 单画幅、<b>零音轨</b>、逐帧确定性渲染。这一批讲的是<b>节奏</b>——
-      硬切、断点、密度与拍子：不是把内容讲清楚，而是在段落中间制造推进感。
-      手法基准取自 video-shotcraft 的 <b>rhythm</b> 族，载体、配色与文案为本库原创。
+      全部 16:9 单画幅、<b>零音轨</b>、逐帧确定性渲染。这一批讲的是<b>接缝</b>——
+      旧景与新景之间那条线怎么走：体块推移、介质吃景、穿越、线条连续、几何擦除、匹配剪辑，
+      以及对开门、遮挡藏切、瓦片重排、甩镜急刹四个特殊族。
+      手法基准取自 video-shotcraft 的 <b>transition</b> 族，载体、配色与文案为本库原创。
     </p>
     <div class="stats" id="stats"></div>
     
@@ -205,48 +206,68 @@
 
 <script>
 const CARDS = [
- { slug:"quad-split-stagger", no:"B3-02", name:"四宫错拍", en:"Quad-Split Stagger",
-   cat:"rhythm", tech:"quad-split-parallel-scenes · QuadSplitParallelScenes",
-   desc:"画面硬切 2×2 四宫格，四个象限并行跑各自的微场景，关键节拍错开 3–5 帧——永远有东西在动，但从不齐动。错拍表就是配方。",
-   dur:"4.2s", spec:"卡片/solgrid-b3-02-quad-split-stagger.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#quad-split-parallel-scenes", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx" },
- { slug:"freeze-annotate", no:"B3-03", name:"定格圈注", en:"Freeze & Annotate",
-   cat:"rhythm", tech:"speed-ramp-freeze · FreezeAnnotateReal",
-   desc:"一条镜头卡流匀速滑过，干脆停下来——白闪、取景框、时间码切到 PAUSED，马克笔圈住目标、批注点题，再解冻继续。",
-   dur:"5.2s", spec:"卡片/solgrid-b3-03-freeze-annotate.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#speed-ramp-freeze", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx" },
- { slug:"beat-step-list-theme-cycle", no:"B3-05", name:"节拍换肤", en:"Beat-Step Theme Cycle",
-   cat:"rhythm", tech:"beat-step-list-theme-cycle · BeatStepListThemeCycle",
-   desc:"词列表逐拍上移一行，视口中央的胶囊接住下一个词，整场底色同拍跟换——行、色、场三通道锁死同一个拍点。",
-   dur:"5.7s", spec:"卡片/solgrid-b3-05-beat-step-list-theme-cycle.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#beat-step-list-theme-cycle", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx" },
- { slug:"comic-panel-split", no:"B3-07", name:"斜格分镜", en:"Comic Panel Split",
-   cat:"rhythm", tech:"panel-grid-moves · ComicPanelSplit",
-   desc:"画面被两道 12° 斜缝咔咔劈开，同一主体三种机位逐格踩拍弹入并定格，末格斜边扫过吃掉全屏落成海报。",
-   dur:"5.2s", spec:"卡片/solgrid-b3-07-comic-panel-split.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#panel-grid-moves", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx" },
- { slug:"paper-title-card", no:"B3-08", name:"纸印字卡", en:"Paper Title Card",
-   cat:"rhythm", tech:"paper-title-card（typography 交叉）",
-   desc:"一句话逐词压印上纸，压痕一点点加深——全片呼吸位，隔开两段高能镜头。",
-   dur:"4.2s", spec:"卡片/solgrid-b3-08-paper-title-card.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#paper-title-card", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/typography/paper-title-card/PaperTitleCard.tsx" },
- { slug:"type-rhythm-sync", no:"B3-09", name:"字随拍动", en:"Type Rhythm Sync",
-   cat:"rhythm", tech:"type-rhythm-sync · FontWeightPump（typography 交叉）",
-   desc:"字重脉冲——标题笔画随拍点瞬间撑粗弹回，文字在蹦迪；底部步进音序器是画面上的节拍参照物。",
-   dur:"6.5s", spec:"卡片/solgrid-b3-09-type-rhythm-sync.txt",
-   src:"https://vincentwei1021.github.io/video-shotcraft/#type-rhythm-sync", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/typography/type-rhythm-sync/FontWeightPump.tsx" },
+ { slug:"bottom-push-stack-wipe", no:"B4-01", name:"底边上推换章", en:"Bottom Push Stack Wipe",
+   cat:"transitions", tech:"bottom-push-stack-wipe · BottomPushStackWipe",
+   desc:"底边上推换章——新场景连底色整屏从底边向上推入，把旧场景顶出画外，连推三章各配一种底色，内容钉死在各自色底坐标系里随底色走",
+   dur:"5.6s", spec:"卡片/solgrid-b4-01-bottom-push-stack-wipe.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#bottom-push-stack-wipe", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"ink-bleed-reveal", no:"B4-02", name:"墨渗揭示", en:"Ink Bleed Reveal",
+   cat:"transitions", tech:"print-texture-transitions · ink-bleed-reveal",
+   desc:"墨渗揭示——开场是一张完整的 Solgrid 品牌标题卡，一滴墨落下后须状渗边洇开吃掉旧卡，露出新景",
+   dur:"5.0s", spec:"卡片/solgrid-b4-02-ink-bleed-reveal.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#print-texture-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"letterform-zoom", no:"B4-03", name:"字腔穿越", en:"Letterform Zoom",
+   cat:"transitions", tech:"transition-travel · letterform-zoom",
+   desc:"字腔穿越——巨型章节标题的字形就是一扇窗，镜头钻进字形笔画完成换景",
+   dur:"5.4s", spec:"卡片/solgrid-b4-03-letterform-zoom.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#transition-travel", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"line-carry", no:"B4-04", name:"线条接力", en:"Line Carry",
+   cat:"transitions", tech:"line-carry-transition",
+   desc:"线条接力——场景 A 的下划线写满后延伸出画，镜头跟线横移，线在移动中拐角围出场景 B 的卡框，全程无剪切",
+   dur:"6.4s", spec:"卡片/solgrid-b4-04-line-carry.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#line-carry-transition", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"blinds-slice", no:"B4-05", name:"百叶翻页", en:"Blinds Slice",
+   cat:"transitions", tech:"wipe-transitions · blinds-slice",
+   desc:"百叶翻页——12 根叶片错峰翻面成波，波扫过后整页由 A 换成 B",
+   dur:"5.2s", spec:"卡片/solgrid-b4-05-blinds-slice.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#wipe-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"circle-match-iris", no:"B4-06", name:"圆心匹配", en:"Circle Match Iris",
+   cat:"transitions", tech:"circle-match-iris",
+   desc:"圆心匹配——光圈从页面上圆形元素的圆心被撑开，圈内新页的圆环图表接在同一个圆上",
+   dur:"5.6s", spec:"卡片/solgrid-b4-06-circle-match-iris.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#circle-match-iris", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"barn-door-split", no:"B5-01", name:"对开门裂幕", en:"Barn Door Split",
+   cat:"transitions", tech:"page-turn-transitions · barn-door-split",
+   desc:"对开门裂幕——旧页从正中被一道竖缝劈开，两半加速让位；新页压着光从缝里迎上来合拢，先裂后合错开四分之一拍",
+   dur:"5.2s", spec:"卡片/solgrid-b5-01-barn-door-split.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#page-turn-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"hide-cut-occluder", no:"B5-02", name:"前景遮挡切", en:"Hide Cut Occluder",
+   cat:"transitions", tech:"transition-hidden-cut · 前景遮挡隐形切",
+   desc:"前景遮挡切——一根贴着镜头掠过的失焦推子横扫画幅，硬切藏进它盖满全屏的那一帧，观众全程看不见剪刀",
+   dur:"5.0s", spec:"卡片/solgrid-b5-02-hide-cut-occluder.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#transition-hidden-cut", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"mosaic-reframe", no:"B5-03", name:"瓦片重排", en:"Mosaic Reframe",
+   cat:"transitions", tech:"mosaic-reframe",
+   desc:"瓦片重排——同一张照片切成十二块，块与块之间严丝合缝地搬家：档案网格、策展拼版、相纸瀑布三种排版连续变形",
+   dur:"5.0s", spec:"卡片/solgrid-b5-03-mosaic-reframe.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#mosaic-reframe", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
+ { slug:"whip-pan-handoff", no:"B5-04", name:"甩镜交棒", en:"Whip Pan Handoff",
+   cat:"transitions", tech:"shot-transitions · whip-pan 急刹款",
+   desc:"甩镜交棒——镜头高速横甩，画面拉成水平运动模糊，切点藏在模糊最盛的一帧，急刹停住即换景",
+   dur:"5.0s", spec:"卡片/solgrid-b5-04-whip-pan-handoff.txt",
+   src:"https://vincentwei1021.github.io/video-shotcraft/#shot-transitions", demo:"https://github.com/Vincentwei1021/video-shotcraft/blob/main/demos/transition" },
 ];
 
 document.getElementById('stats').innerHTML = [
-  '成片 <b>6</b> 支', '镜头卡 <b>6</b> 张', '画幅 <b>16:9</b>（单画幅交付）',
-  '音轨 <b>0</b> 条（纯动画）', '色板 <b>浅灰蓝 / 深黑 / 黄绿</b>'
+  '成片 <b>10</b> 支', '镜头卡 <b>10</b> 张', '画幅 <b>16:9</b>（单画幅交付）',
+  '音轨 <b>0</b> 条（纯动画）', '接缝自检 <b>全覆盖</b>'
 ].map((s,i)=>`<span class="stat${i===4?' hi':''}">${s}</span>`).join('');
 
 document.getElementById('grid').innerHTML = CARDS.map(c=>`
   <article class="card" data-slug="${c.slug}">
     <div class="shot">
       <span class="no">${c.no}</span><span class="dur">${c.dur}</span>
-      <video src="视频/${c.slug}-16x9.mp4?v=20260828d" poster="图片/poster-${c.slug}.jpg?v=20260828d"
+      <video src="视频/${c.slug}-16x9.mp4?v=20261230a" poster="图片/poster-${c.slug}.jpg?v=20261230a"
              muted loop autoplay playsinline preload="metadata"></video>
       <span class="zoom" aria-hidden="true">⤢</span>
     </div>
@@ -275,12 +296,12 @@ function openLb(slug){
   document.getElementById('lbTitle').textContent = c.name;
   document.getElementById('lbEn').textContent = c.en;
   document.getElementById('lbDesc').textContent = c.desc;
-  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20260828d';
+  lbVideo.src = '视频/' + c.slug + '-16x9.mp4?v=20261230a';
   lbVideo.currentTime = 0;
-  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20260828d';
+  document.getElementById('lbDl').href = '视频/' + c.slug + '-16x9.mp4?v=20261230a';
   document.getElementById('lbDl').setAttribute('download', c.slug + '-16x9.mp4');
   document.getElementById('lbSpec').href = c.spec;
-  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20260828d';
+  document.getElementById('lbStill').href = '图片/contact-' + c.slug + '.jpg?v=20261230a';
   lb.classList.add('on');
   document.body.style.overflow = 'hidden';
   lbVideo.play().catch(()=>{});

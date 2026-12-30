@@ -1,0 +1,64 @@
+---
+name: ink-bleed-reveal
+id: solgrid-b4-02
+编号: B4-02
+系列: 二创批次 4 · transitions
+一句话: 墨渗揭示——须状渗边洇开吃掉旧景。
+来源: 手法沿用 video-shotcraft transition/print-texture-transitions · ink-bleed-reveal（Apache-2.0）；载体为原创实拍
+适用: 换景接缝的纸墨审美款：书写感、叙事调性的段落切换；与光效类接缝并列的「介质显影」型转场
+时长: 5.0s / 150f @30fps · 16:9 · 无音轨
+能量: 中
+标签: 墨渗 显影 接缝 有机
+---
+
+## 现状速览
+
+> 本节是**当前状态**（批次 124）。
+
+**画面**：落墨点先落一个小墨点（14–22f），随后 feTurbulence 须状渗边从落点洇开（半径 20→1450px，out-quad × 正弦扰动），把旧景吃掉；新景在墨边内侧显影（scale 1.035→1），洇满后摘罩直出。
+
+**手法要点**（全部照搬原案例的动效逻辑与参数，载体/视觉/文案为原创重写）：
+
+1. **渗边 = SVG mask 白圆 + feTurbulence + feDisplacementMap**：`fractalNoise / baseFrequency 0.02 / octaves 3 / seed 写死`（确定性），`scale` 随帧 60→160。filter 只揉遮罩形状，内容始终清晰。
+2. **洇开要「墨的脾气」**：半径走 `Easing.out(quad)`，再乘 `1 + 0.08·sin(0.32f)·env`（env 末 20f 衰减归零）。匀速圆扩张读作普通 iris——扰动才是墨。
+3. **墨边领先新景**：外沿 0.42 不透明 + 羽化 + 外圈 +110px 湿晕（0.16）。无墨边读作普通 iris 擦除。
+4. **显影 = 新景在遮罩内 scale 1.035→1**，摘罩前精确回到 1，否则摘罩帧会跳一下。
+5. **收尾摘罩**：洇满后摘掉 SVG mask 直接铺新景——feTurbulence 有亚像素抖动，不摘则结尾永不真静止。
+
+## 参数表
+
+| 参数 | 典型值 | 调节手感 |
+|---|---|---|
+| 洇开段 | 20→98f，半径 20→1450px | 动作段 55–80f；高节奏连打段落别用 |
+| 洇开缓动 | out(quad) × 扰动 | 匀速 = 普通 iris |
+| 渗边 scale | 60→160 | 过小读作干净圆，过大读作撕纸 |
+| 显影 scale | 1.035→1 | 不收会在摘罩帧跳一下 |
+| 摘罩帧 | 100f | 不摘则结尾永不真静止 |
+| 收尾 | 新景就位后极缓推近 | house 活尾，尾部不得冻住 |
+
+## 复用
+
+换旧景 / 新景 → `content.json` 的 `board.old.file` / `board.new.file`；墨色与落墨点在 `board.ink`。
+
+**素材**：旧景 = 真实录音棚全景，新景 = 真实白建筑蓝天（Pexels License）。
+
+**技术口径**：`board.timing = {dot_at 14, dot_dur 8, bleed_start 20, bleed_end 98, reveal_end 100, unmask 100}`；`board.ink` 含 cx/cy/r0/r1/disp0/disp1/seed/color/ring_w/halo_r。
+
+## 与参考库的关系
+
+只取其动效逻辑、时间表与几何量，**不复制视觉、代码或素材**；
+手法出处与许可证见上方 frontmatter 与 `SOURCES.md`。
+
+## 变更史
+
+| 批次 | 变更 |
+|---|---|
+| 124 | 首版：按 video-shotcraft Transitions 类的手法卡从零重写实现，载体换成真实实拍；随 rhythm / data 批同口径交付（成片 + 规格卡 + Skill 包）。 |
+
+
+**载体口径（批次 132 修订）**：开场 = **Solgrid 品牌标题卡**（logo 眉标 + SOLGRID 字标 + 横规 + 巨字 Reveal. + 副行），
+墨落下前是一张**完整的卡**——第 0 帧到 bleed_start（20f）一帧墨渍都不渲染
+（守卫按时间而不是按半径：r0=20 是初始半径，按半径守卫永远不触发）。
+**落墨黄点已删除**（用户反馈：黄点是多余的鼠标/高亮暗示，且转场后残留）——
+滴落的痕迹由「r0=20 的小洞 + 须状黄绿边缘」承担，洞里透出的就是新景。
+新景照片随 content.json 的 board.new.file 换。
